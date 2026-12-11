@@ -1,0 +1,133 @@
+{% extends "website/base.html" %}
+{% load static humanize %}
+{% block title %}Daily Find — Facts worth finding{% endblock %}
+{% block content %}
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY DOSE OF KNOWLEDGE</p>
+      <h1 id="hero-title">Wait, you<br>didn't know<br><span>that?</span></h1>
+      <p class="hero-description">
+        Quick, surprising videos about science, health, hair care,
+        psychology, and the little facts that make you think.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-dark" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer">
+          Watch Daily Find <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link" href="#discover">Browse the videos <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      {% if featured_video %}
+        <a class="hero-image" href="{{ featured_video.youtube_url }}" target="_blank" rel="noopener noreferrer" aria-label="Watch {{ featured_video.title }}" style="background-image: linear-gradient(180deg, rgba(10, 14, 18, 0.02) 35%, rgba(10, 14, 18, 0.4)), url('{{ featured_video.thumbnail_url }}')"></a>
+      {% else %}
+        <a class="hero-image" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer" aria-label="Watch Daily Find on YouTube"></a>
+      {% endif %}
+      <span class="hero-sticker" aria-hidden="true">F</span>
+      <div class="photo-caption">
+        <span class="caption-line"></span>
+        <span>{% if featured_video %}LATEST VIDEO · WATCH NOW{% else %}SMALL VIDEOS · BIG CURIOSITY{% endif %}</span>
+      </div>
+      <span class="hero-spark hero-spark-one" aria-hidden="true">✳</span>
+      <span class="hero-spark hero-spark-two" aria-hidden="true">✦</span>
+    </div>
+  </section>
+
+  <section class="channel-stats" aria-labelledby="stats-title">
+    <div class="stats-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LIVE FROM DAILY FIND</p>
+        <h2 id="stats-title">Curiosity looks <span>good on you.</span></h2>
+      </div>
+      <div class="stats-heading-actions">
+        <span class="stats-refresh"><span class="live-dot"></span> {% if channel_stats and channel_stats.updated_at %}Updated {{ channel_stats.updated_at|date:"M j, Y" }}{% else %}Channel statistics{% endif %}</span>
+        {% if is_site_editor %}<a class="stats-manage-link" href="{{ admin_home_url }}website/channelstats/">Update stats manually <span aria-hidden="true">↗</span></a>{% endif %}
+      </div>
+    </div>
+    <div class="stats-grid">
+      <article class="stat-card">
+        <span class="stat-label">Channel views</span>
+        <strong class="stat-value">{% if channel_stats and channel_stats.views != None %}{{ channel_stats.views|intcomma }}{% else %}—{% endif %}</strong>
+        <span class="stat-caption">All-time channel views</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Subscribers</span>
+        <strong class="stat-value">{% if channel_stats and channel_stats.subscribers != None %}{{ channel_stats.subscribers|intcomma }}{% else %}—{% endif %}</strong>
+        <span class="stat-caption">YouTube rounds public counts</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Likes</span>
+        <strong class="stat-value">{% if channel_stats and channel_stats.likes != None %}{{ channel_stats.likes|intcomma }}{% else %}—{% endif %}</strong>
+        <span class="stat-caption">Combined public video likes</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Comments</span>
+        <strong class="stat-value">{% if channel_stats and channel_stats.comments != None %}{{ channel_stats.comments|intcomma }}{% else %}—{% endif %}</strong>
+        <span class="stat-caption">Public comments and replies</span>
+      </article>
+    </div>
+    {% if not channel_stats or channel_stats.views == None and channel_stats.subscribers == None and channel_stats.likes == None and channel_stats.comments == None %}
+      <p class="stats-status" role="status">Sign in to Django Admin to add or update the channel statistics.</p>
+    {% else %}
+      <p class="stats-status">Channel stats are maintained in the Daily Find admin.</p>
+    {% endif %}
+    <p class="stats-footnote">Likes and comments represent the channel totals entered in site administration.</p>
+  </section>
+
+  <div class="ticker" aria-label="Stay curious, keep looking, find something new">
+    <div class="ticker-track" aria-hidden="true">
+      <span>STAY CURIOUS</span><i>✳</i><span>KEEP LOOKING</span><i>✳</i>
+      <span>FIND SOMETHING NEW</span><i>✳</i><span>STAY CURIOUS</span><i>✳</i>
+      <span>KEEP LOOKING</span><i>✳</i><span>FIND SOMETHING NEW</span><i>✳</i>
+    </div>
+  </div>
+
+  <section class="discover section-wrap" id="discover" aria-labelledby="discover-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PICK YOUR NEXT RABBIT HOLE</p>
+        <h2 id="discover-title">Find your next <span>“wow.”</span></h2>
+      </div>
+      <p class="section-intro">
+        From strange science to everyday health, these quick videos make
+        room for one more surprising fact.
+      </p>
+    </div>
+
+    <div class="path-grid">
+      {% for video in video_cards %}
+        <a class="path-card {% cycle 'path-card-sky' 'path-card-forest' 'path-card-sea' %}" href="{{ video.youtube_url }}" target="_blank" rel="noopener noreferrer">
+          <div class="path-image {% cycle 'path-image-sky' 'path-image-forest' 'path-image-sea' %}" role="img" aria-label="{{ video.image_alt_text }}" style="background-image: linear-gradient(180deg, rgba(16, 25, 30, 0.03), rgba(16, 25, 30, 0.7)), url('{{ video.thumbnail_url }}')"></div>
+          <div class="path-card-content">
+            <span class="path-number">{{ video.position|stringformat:"02d" }} / {{ video.category_label|upper }}</span>
+            <h3>{{ video.title }}</h3>
+            <span class="path-arrow" aria-hidden="true">↗</span>
+          </div>
+        </a>
+      {% empty %}
+        <p class="stats-status">Homepage video cards will appear here when added in Django Admin.</p>
+      {% endfor %}
+    </div>
+    <p class="grid-footnote"><span aria-hidden="true">↗</span> Watch these videos on the Daily Find channel.</p>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-title">
+    <div class="about-image" role="img" aria-label="A Daily Find video about heart healthy foods"></div>
+    <div class="about-copy">
+      <p class="eyebrow eyebrow-light"><span class="eyebrow-dot"></span> WELCOME TO DAILY FIND</p>
+      <h2 id="about-title">A quick watch.<br><span>A brand-new</span><br>“I never knew.”</h2>
+      <p>From the human body to the world around us, Daily Find turns curious questions into easy-to-watch facts, one short at a time.</p>
+      <a class="button button-light" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer">Meet us on YouTube <span aria-hidden="true">↗</span></a>
+      <span class="about-sun" aria-hidden="true">✳</span>
+    </div>
+  </section>
+
+  <section class="closing section-wrap">
+    <p class="eyebrow">YOUR NEXT FUN FACT IS WAITING</p>
+    <h2>Get curious. <span>Press play.</span></h2>
+    <a class="button button-dark" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer">Explore Daily Find <span aria-hidden="true">↗</span></a>
+  </section>
+</main>
+{% endblock %}

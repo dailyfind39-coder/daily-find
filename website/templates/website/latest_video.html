@@ -1,0 +1,48 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Manage Daily Find — Latest video{% endblock %}
+{% block description %}Manage the Daily Find featured video, homepage video cards, and channel statistics.{% endblock %}
+{% block content %}
+<main class="latest-video-page">
+  <section class="latest-video-heading" aria-labelledby="latest-video-title">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> DAILY FIND SITE MANAGEMENT</p>
+    <h1 id="latest-video-title">Keep the channel <span>up to date.</span></h1>
+    <p>Manage YouTube video links and channel statistics in one secure place. Changes are saved to the shared site database for all visitors.</p>
+  </section>
+
+  {% if is_site_editor %}
+    <section class="latest-video-editor" aria-label="Django admin content management">
+      <article class="latest-video-form">
+        <p class="eyebrow">FEATURED VIDEO</p>
+        <h2>Homepage spotlight</h2>
+        <p>Set the video and thumbnail shown in the large homepage panel. The thumbnail is generated automatically from its YouTube link.</p>
+        <a class="latest-video-save admin-action-button" href="{% url 'admin:website_featuredvideo_changelist' %}">Manage featured video <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="latest-video-form">
+        <p class="eyebrow">HOMEPAGE VIDEO CARDS</p>
+        <h2>Videos 1, 2, and 3</h2>
+        <p>Update each card's YouTube link, title, and category. Its thumbnail is generated automatically from the video link.</p>
+        <a class="latest-video-save admin-action-button" href="{% url 'admin:website_videocard_changelist' %}">Manage video cards <span aria-hidden="true">↗</span></a>
+      </article>
+      <article class="latest-video-form">
+        <p class="eyebrow">CHANNEL STATISTICS</p>
+        <h2>Manual stats</h2>
+        <p>Update channel views, subscribers, likes, and comments. The numbers are saved centrally and displayed to every visitor.</p>
+        <a class="latest-video-save admin-action-button" href="{% url 'admin:website_channelstats_changelist' %}">Manage channel stats <span aria-hidden="true">↗</span></a>
+      </article>
+    </section>
+  {% else %}
+    <section class="latest-video-form" aria-label="Editor sign in">
+      <p class="eyebrow">SITE EDITOR LOGIN</p>
+      <h2>Sign in to manage content.</h2>
+      <p>Video and statistics editing is restricted to authorized Django staff accounts.</p>
+      <a class="latest-video-save admin-action-button" href="{% url 'admin:login' %}?next={% url 'latest-video' %}">Sign in to Django Admin <span aria-hidden="true">↗</span></a>
+    </section>
+  {% endif %}
+
+  <aside class="latest-video-note management-note">
+    <strong>Updates are shared with all visitors</strong>
+    <p>Unlike the previous browser-only editor, the Django Admin saves videos and stats to the site's database.</p>
+  </aside>
+</main>
+{% endblock %}

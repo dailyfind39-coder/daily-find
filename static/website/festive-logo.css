@@ -1,0 +1,536 @@
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  position: relative;
+  display: inline-grid;
+  flex: 0 0 42px;
+  place-items: center;
+  isolation: isolate;
+}
+
+.brand-mark > img:not(.festive-custom-image) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.festive-spark {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.brand-mark[data-festival="christmas"] .festive-spark-one {
+  top: -25px;
+  right: 6px;
+  color: #b44834;
+  font-size: 15px;
+  animation: festive-twinkle 1.8s ease-in-out infinite;
+}
+
+.brand-mark[data-festival="christmas"] .festive-spark-two {
+  top: -20px;
+  left: 7px;
+  color: #718e60;
+  font-size: 12px;
+  animation: festive-snow 2.8s ease-in-out infinite;
+}
+
+.brand-mark[data-festival="christmas"] > .festive-santa {
+  position: absolute;
+  z-index: 4;
+  top: -27px;
+  left: 50%;
+  color: #b44834;
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, 0);
+  animation: festive-santa-flight 5.2s ease-in-out infinite;
+}
+
+.brand-mark[data-festival="christmas"] > .festive-santa::after {
+  content: "✦";
+  position: absolute;
+  top: 3px;
+  left: -7px;
+  color: #d99435;
+  font-size: 9px;
+  animation: festive-santa-twinkle 900ms ease-in-out infinite alternate;
+}
+
+.brand-mark[data-festival="onam"]::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  position: absolute;
+  top: -27px;
+  left: calc(50% - 9px);
+  border: 1px solid #d99435;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff4cf 0 2px, transparent 2.5px),
+    repeating-conic-gradient(#d99435 0deg 12deg, #f1d89d 12deg 24deg, #b44834 24deg 30deg);
+  box-shadow: 0 0 0 2px rgba(245, 242, 233, 0.9);
+  animation: festive-pookalam 8s linear infinite;
+}
+
+.brand-mark[data-festival="onam"] .festive-spark-one {
+  top: -20px;
+  right: 3px;
+  color: #d99435;
+  font-size: 11px;
+  animation: festive-twinkle 2s ease-in-out infinite;
+}
+
+.brand-mark[data-festival="onam"] .festive-spark-two {
+  top: -19px;
+  left: 3px;
+  color: #b44834;
+  font-size: 10px;
+  animation: festive-twinkle 2.4s ease-in-out infinite reverse;
+}
+
+.brand-mark[data-festival="easter"]::before {
+  content: "";
+  width: 11px;
+  height: 16px;
+  position: absolute;
+  top: -25px;
+  left: calc(50% - 5.5px);
+  border-radius: 55% 55% 48% 48%;
+  background: repeating-linear-gradient(
+    180deg,
+    #f0c4bd 0 3px,
+    #f6e5ad 3px 6px,
+    #c4d6bb 6px 9px
+  );
+  box-shadow: inset 0 0 0 1px rgba(88, 75, 58, 0.18);
+  animation: festive-egg-bob 2.2s ease-in-out infinite;
+}
+
+.brand-mark[data-festival="easter"] .festive-spark-one {
+  top: -18px;
+  right: 4px;
+  color: #9e81b4;
+  font-size: 10px;
+  animation: festive-twinkle 2s ease-in-out infinite;
+}
+
+.brand-mark[data-festival="easter"] .festive-spark-two {
+  top: -19px;
+  left: 4px;
+  color: #e2a45e;
+  font-size: 10px;
+  animation: festive-twinkle 2.3s ease-in-out infinite reverse;
+}
+
+@keyframes festive-twinkle {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.82) rotate(-8deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.16) rotate(10deg);
+  }
+}
+
+@keyframes festive-snow {
+  0%,
+  100% {
+    transform: translateY(-2px) rotate(0);
+  }
+
+  50% {
+    transform: translateY(3px) rotate(18deg);
+  }
+}
+
+@keyframes festive-santa-flight {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% - 45px), 4px) rotate(-8deg);
+  }
+
+  10%,
+  88% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 1;
+    transform: translate(-50%, -2px) rotate(2deg);
+  }
+
+  90% {
+    opacity: 0;
+    transform: translate(calc(-50% + 45px), 3px) rotate(-6deg);
+  }
+}
+
+@keyframes festive-santa-twinkle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes festive-pookalam {
+  0%,
+  100% {
+    transform: rotate(0) scale(0.94);
+  }
+
+  50% {
+    transform: rotate(180deg) scale(1.05);
+  }
+}
+
+@keyframes festive-egg-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+
+  50% {
+    transform: translateY(-3px) rotate(8deg);
+  }
+}
+
+.brand-footer .brand-mark {
+  width: 34px;
+  height: 34px;
+  flex-basis: 34px;
+}
+
+.brand-footer .brand-mark > .festive-custom-image {
+  width: 34px;
+  height: 34px;
+  top: -33px;
+}
+
+.brand-mark > .festive-custom-image {
+  width: 42px;
+  height: 42px;
+  position: absolute;
+  z-index: 3;
+  top: -41px;
+  left: 50%;
+  object-fit: contain;
+  pointer-events: none;
+  transform: translateX(-50%);
+  animation: festive-custom-bob 2.4s ease-in-out infinite;
+}
+
+.site-header .brand-mark .festive-spark,
+.site-header .brand-mark .festive-santa,
+.site-header .brand-mark > .festive-custom-image,
+.site-footer .brand-mark .festive-spark,
+.site-footer .brand-mark .festive-santa,
+.site-footer .brand-mark > .festive-custom-image {
+  display: block;
+}
+
+.logo-customize-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 11px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 12px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.logo-customize-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.logo-customizer-label {
+  margin: 17px 0 8px;
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.logo-customizer-select,
+.logo-customizer-file {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: #fffdf7;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+}
+
+.logo-customizer-file {
+  height: auto;
+  padding: 11px;
+}
+
+.logo-customizer-help {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.logo-customizer-status {
+  min-height: 38px;
+  margin: 18px 0 14px;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.logo-customizer-status[data-state="error"] {
+  color: #a63e2d;
+}
+
+.logo-customizer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo-customizer-primary,
+.logo-customizer-secondary {
+  min-height: 43px;
+  padding: 0 14px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.logo-customizer-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.logo-customizer-primary:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+
+.logo-customizer-secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.logo-customizer-secondary:hover {
+  background: #eae6d9;
+}
+
+@keyframes festive-custom-bob {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -3px);
+  }
+}
+
+.logo-studio {
+  width: min(1080px, calc(100% - 88px));
+  margin: 0 auto;
+  padding: 74px 0 100px;
+}
+
+.logo-studio-heading {
+  max-width: 700px;
+  margin-bottom: 43px;
+}
+
+.logo-studio-heading .eyebrow {
+  margin-bottom: 16px;
+}
+
+.logo-studio-heading h1 {
+  margin: 0 0 20px;
+  font-family: var(--serif);
+  font-size: clamp(52px, 7vw, 82px);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.logo-studio-heading h1 span {
+  color: var(--orange);
+  font-style: italic;
+}
+
+.logo-studio-intro {
+  max-width: 560px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.logo-studio-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.82fr);
+  align-items: start;
+  gap: 42px;
+}
+
+.logo-editor-controls {
+  padding: 30px;
+  border: 1px solid var(--line);
+  background: #fbf9f2;
+}
+
+.logo-editor-controls .logo-customizer-label:first-child {
+  margin-top: 0;
+}
+
+.logo-editor-controls .logo-customizer-status {
+  margin-top: 24px;
+}
+
+.logo-publish-note {
+  margin-top: 28px;
+  padding: 17px 18px;
+  border-left: 3px solid var(--orange);
+  background: #f0ecdf;
+}
+
+.logo-publish-note strong {
+  font-size: 13px;
+}
+
+.logo-publish-note p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.logo-publish-note code {
+  color: var(--ink);
+  font-size: 11px;
+}
+
+.logo-live-preview {
+  min-height: 280px;
+  padding: 26px;
+  background: #eae6d9;
+}
+
+.logo-live-preview > .eyebrow {
+  margin-bottom: 58px;
+}
+
+.logo-live-preview-card {
+  min-height: 134px;
+  margin: 0 0 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper);
+}
+
+.logo-live-preview-card .brand {
+  font-size: 23px;
+}
+
+.logo-live-preview > p:last-child {
+  max-width: 330px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+@media (max-width: 640px) {
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+    flex-basis: 36px;
+  }
+
+  .brand-footer .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex-basis: 30px;
+  }
+
+  .brand-footer .brand-mark > .festive-custom-image {
+    width: 30px;
+    height: 30px;
+    top: -29px;
+  }
+
+  .logo-studio {
+    width: calc(100% - 40px);
+    padding: 52px 0 70px;
+  }
+
+  .logo-studio-heading {
+    margin-bottom: 30px;
+  }
+
+  .logo-studio-heading h1 {
+    font-size: clamp(46px, 12vw, 62px);
+  }
+
+  .logo-studio-intro {
+    font-size: 14px;
+  }
+
+  .logo-studio-grid {
+    grid-template-columns: 1fr;
+    gap: 23px;
+  }
+
+  .logo-editor-controls,
+  .logo-live-preview {
+    padding: 21px;
+  }
+
+  .logo-live-preview {
+    min-height: 240px;
+  }
+
+  .logo-live-preview > .eyebrow {
+    margin-bottom: 42px;
+  }
+
+  .logo-customize-button {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark *,
+  .brand-mark::before,
+  .brand-mark::after {
+    animation: none !important;
+  }
+}

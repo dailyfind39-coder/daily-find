@@ -1,0 +1,44 @@
+{% extends "website/base.html" %}
+{% load static %}
+{% block title %}Logo Studio — Daily Find{% endblock %}
+{% block description %}Manage Daily Find branding.{% endblock %}
+{% block content %}
+<main class="latest-video-page">
+  <section class="latest-video-heading">
+    <p class="eyebrow"><span class="eyebrow-dot"></span> DAILY FIND BRANDING</p>
+    <h1>Logo <span>studio.</span></h1>
+    <p>Choose a festival decoration or upload a logo image. Saved changes are shared with every visitor.</p>
+  </section>
+  <section class="latest-video-editor">
+    <div class="latest-video-form">
+      <p class="eyebrow">CURRENT SITE BRANDING</p>
+      <h2>{% if site_branding %}{{ site_branding.get_festival_display }}{% else %}No festival decoration{% endif %}</h2>
+      <p>{% if site_branding and site_branding.custom_image %}A custom logo image is currently configured.{% else %}The default Daily Find logo is in use.{% endif %}</p>
+    </div>
+    <aside class="latest-video-preview" aria-label="Daily Find logo preview">
+      <p class="eyebrow">LIVE PREVIEW</p>
+      <div class="logo-live-preview-card">
+        <a class="brand" href="{% url 'home' %}" aria-label="Daily Find logo preview">
+          {% if site_branding and site_branding.custom_image %}
+            <img src="{{ site_branding.custom_image.url }}" alt="" width="42" height="42">
+          {% else %}
+            <img src="{% static 'website/assets/logo.svg' %}" alt="" width="42" height="42">
+          {% endif %}
+          <span>DAILY FIND<span class="brand-period">.</span></span>
+        </a>
+      </div>
+      <p>Preview of your site-wide logo settings.</p>
+    </aside>
+  </section>
+  <section class="latest-video-form">
+    <p class="eyebrow">MANAGE SHARED BRANDING</p>
+    <h2>Festival style and image</h2>
+    <p>Choose a seasonal decoration and upload an image through Django Admin. Allowed formats: GIF, JPEG, PNG, APNG, and WebP; maximum 5 MB.</p>
+    {% if is_site_editor %}
+      <a class="latest-video-save admin-action-button" href="{% url 'admin:website_sitebranding_changelist' %}">Manage site branding <span aria-hidden="true">↗</span></a>
+    {% else %}
+      <a class="latest-video-save admin-action-button" href="{% url 'admin:login' %}?next={% url 'logo-studio' %}">Sign in to Django Admin <span aria-hidden="true">↗</span></a>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

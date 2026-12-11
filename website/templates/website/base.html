@@ -1,0 +1,86 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#245773">
+    <meta name="description" content="{% block description %}Daily Find shares quick, surprising videos about facts, science, health, hair care, psychology, and more.{% endblock %}">
+    <title>{% block title %}Daily Find — Facts worth finding{% endblock %}</title>
+    <link rel="icon" href="{% static 'website/assets/logo.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'website/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'website/festive-logo.css' %}">
+    {% block extra_head %}{% endblock %}
+  </head>
+  <body data-festival="{% if site_branding %}{{ site_branding.festival }}{% else %}none{% endif %}" data-custom-logo="{% if site_branding and site_branding.custom_image %}{{ site_branding.custom_image.url }}{% endif %}">
+    <div class="topline">
+      <span>FACTS FOR CURIOUS MINDS</span>
+      <span class="topline-star" aria-hidden="true">✳</span>
+      <span>HAIR CARE · FACTS · HEALTH · PSYCHOLOGY</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="{% url 'home' %}" aria-label="Daily Find home">
+        <img src="{% static 'website/assets/logo.svg' %}" alt="" width="42" height="42">
+        <span>DAILY FIND<span class="brand-period">.</span></span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{% url 'home' %}"{% if page_name == "home" %} aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'about' %}"{% if page_name == "about" %} aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'home' %}#discover">Videos</a>
+        <a href="{% url 'contact' %}"{% if page_name == "contact" %} aria-current="page"{% endif %}>Contact</a>
+        <a href="{% url 'latest-video' %}"{% if page_name == "latest-video" %} aria-current="page"{% endif %}>Latest video</a>
+        {% if is_site_editor %}
+          <a class="nav-cta" href="{{ admin_home_url }}">Manage site <span aria-hidden="true">↗</span></a>
+        {% else %}
+          <a class="nav-cta" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer">
+            Visit the channel <span aria-hidden="true">↗</span>
+          </a>
+        {% endif %}
+      </nav>
+      <details class="mobile-menu">
+        <summary>Menu <span aria-hidden="true">☰</span></summary>
+        <nav class="mobile-menu-links" aria-label="Mobile navigation">
+          <a href="{% url 'home' %}"{% if page_name == "home" %} aria-current="page"{% endif %}>Home</a>
+          <a href="{% url 'about' %}"{% if page_name == "about" %} aria-current="page"{% endif %}>About</a>
+          <a href="{% url 'home' %}#discover">Videos</a>
+          <a href="{% url 'contact' %}"{% if page_name == "contact" %} aria-current="page"{% endif %}>Contact</a>
+          <a href="{% url 'latest-video' %}"{% if page_name == "latest-video" %} aria-current="page"{% endif %}>Latest video</a>
+          {% if is_site_editor %}
+            <a class="nav-cta" href="{{ admin_home_url }}">Manage site <span aria-hidden="true">↗</span></a>
+          {% else %}
+            <a class="nav-cta" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer">
+              Visit the channel <span aria-hidden="true">↗</span>
+            </a>
+          {% endif %}
+        </nav>
+      </details>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer">
+      <a class="brand brand-footer" href="{% url 'home' %}" aria-label="Daily Find home">
+        <img src="{% static 'website/assets/logo.svg' %}" alt="" width="34" height="34">
+        <span>DAILY FIND<span class="brand-period">.</span></span>
+      </a>
+      <p class="footer-tagline">
+        <strong>Curiosity, served daily.</strong>
+        <span>Facts · Health · Psychology · Hair care</span>
+      </p>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="{% url 'home' %}"{% if page_name == "home" %} aria-current="page"{% endif %}>Home</a>
+        <a href="{% url 'about' %}"{% if page_name == "about" %} aria-current="page"{% endif %}>About</a>
+        <a href="{% url 'contact' %}"{% if page_name == "contact" %} aria-current="page"{% endif %}>Contact</a>
+        <a href="{% url 'latest-video' %}"{% if page_name == "latest-video" %} aria-current="page"{% endif %}>Latest video</a>
+        <a href="{% url 'logo-studio' %}">Logo studio</a>
+        {% if is_site_editor %}<a href="{{ admin_home_url }}">Admin</a>{% endif %}
+      </nav>
+      <a class="footer-link" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer">
+        YouTube <span aria-hidden="true">↗</span>
+      </a>
+    </footer>
+    {% block scripts %}{% endblock %}
+    <script src="{% static 'website/branding.js' %}"></script>
+  </body>
+</html>
