@@ -29,7 +29,6 @@
         <a href="{% url 'about' %}"{% if page_name == "about" %} aria-current="page"{% endif %}>About</a>
         <a href="{% url 'home' %}#discover">Videos</a>
         <a href="{% url 'contact' %}"{% if page_name == "contact" %} aria-current="page"{% endif %}>Contact</a>
-        <a href="{% url 'latest-video' %}"{% if page_name == "latest-video" %} aria-current="page"{% endif %}>Latest video</a>
         {% if is_site_editor %}
           <a class="nav-cta" href="{{ admin_home_url }}">Manage site <span aria-hidden="true">↗</span></a>
         {% else %}
@@ -45,7 +44,6 @@
           <a href="{% url 'about' %}"{% if page_name == "about" %} aria-current="page"{% endif %}>About</a>
           <a href="{% url 'home' %}#discover">Videos</a>
           <a href="{% url 'contact' %}"{% if page_name == "contact" %} aria-current="page"{% endif %}>Contact</a>
-          <a href="{% url 'latest-video' %}"{% if page_name == "latest-video" %} aria-current="page"{% endif %}>Latest video</a>
           {% if is_site_editor %}
             <a class="nav-cta" href="{{ admin_home_url }}">Manage site <span aria-hidden="true">↗</span></a>
           {% else %}
@@ -72,9 +70,6 @@
         <a href="{% url 'home' %}"{% if page_name == "home" %} aria-current="page"{% endif %}>Home</a>
         <a href="{% url 'about' %}"{% if page_name == "about" %} aria-current="page"{% endif %}>About</a>
         <a href="{% url 'contact' %}"{% if page_name == "contact" %} aria-current="page"{% endif %}>Contact</a>
-        <a href="{% url 'latest-video' %}"{% if page_name == "latest-video" %} aria-current="page"{% endif %}>Latest video</a>
-        <a href="{% url 'logo-studio' %}">Logo studio</a>
-        {% if is_site_editor %}<a href="{{ admin_home_url }}">Admin</a>{% endif %}
       </nav>
       <a class="footer-link" href="https://www.youtube.com/@Dailyfind" target="_blank" rel="noopener noreferrer">
         YouTube <span aria-hidden="true">↗</span>

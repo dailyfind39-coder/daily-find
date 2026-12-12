@@ -20,11 +20,19 @@ ALLOWED_HOSTS = [
     for host in os.environ.get("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
     if host.strip()
 ]
+VERCEL_URL = os.environ.get("VERCEL_URL")
+if VERCEL_URL and VERCEL_URL not in ALLOWED_HOSTS:
+    ALLOWED_HOSTS.append(VERCEL_URL)
+
 CSRF_TRUSTED_ORIGINS = [
     origin.strip()
     for origin in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",")
     if origin.strip()
 ]
+if VERCEL_URL:
+    vercel_origin = f"https://{VERCEL_URL}"
+    if vercel_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(vercel_origin)
 
 database_ssl_setting = os.environ.get("DJANGO_DATABASE_SSL_REQUIRE")
 if database_ssl_setting is None:
@@ -118,6 +126,38 @@ STORAGES = {
         )
     },
 }
+
+media_storage_bucket = os.environ.get("AWS_STORAGE_BUCKET_NAME")
+vercel_environment = os.environ.get("VERCEL_ENV")
+vercel_deployment = vercel_environment in {"production", "preview"}
+media_storage_variables = (
+    "AWS_STORAGE_BUCKET_NAME",
+    "AWS_ACCESS_KEY_ID",
+    "AWS_SECRET_ACCESS_KEY",
+    "AWS_S3_REGION_NAME",
+)
+if vercel_deployment or media_storage_bucket:
+    missing_media_storage_variables = [
+        name for name in media_storage_variables if not os.environ.get(name)
+    ]
+    if missing_media_storage_variables:
+        missing_variables = ", ".join(missing_media_storage_variables)
+        raise RuntimeError(
+            "Configure persistent S3-compatible media storage. Missing: "
+            f"{missing_variables}."
+        )
+
+if media_storage_bucket:
+    STORAGES["default"] = {
+        "BACKEND": "storages.backends.s3.S3Storage",
+        "OPTIONS": {
+            "bucket_name": media_storage_bucket,
+            "access_key": os.environ["AWS_ACCESS_KEY_ID"],
+            "secret_key": os.environ["AWS_SECRET_ACCESS_KEY"],
+            "region_name": os.environ["AWS_S3_REGION_NAME"],
+            "endpoint_url": os.environ.get("AWS_S3_ENDPOINT_URL") or None,
+        },
+    }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 LOGIN_URL = "admin:login"

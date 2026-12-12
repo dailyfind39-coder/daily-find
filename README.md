@@ -53,6 +53,23 @@ Deploy to a Django-capable host that provides PostgreSQL, HTTPS termination, and
 6. Generate a Railway public domain and test the site and `/healthz/`. Add your purchased domain in the service's custom-domain settings, then copy the exact DNS records Railway shows into your registrar. After Railway enables HTTPS, update `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` to include the custom hostname(s), redeploy, and test again.
 7. Create the first admin user using a one-off command or shell that runs inside the deployed service: `python manage.py createsuperuser`.
 
+### Vercel (GitHub)
+
+Vercel detects this Django project from `manage.py`; `pyproject.toml` selects the WSGI entrypoint. Vercel runs `collectstatic` and serves static files through its CDN, so no custom API wrapper or static-file routing is needed. See the [Vercel Django deployment guide](https://vercel.com/docs/frameworks/full-stack/django).
+
+1. In Vercel, import the GitHub repository `dailyfind39-coder/daily-find`, keep the repository root as the project root, and use `main` as the production branch. Vercel then deploys pushes to `main` and creates preview deployments for pull requests.
+2. Add a PostgreSQL database integration, such as Neon, and make sure `DATABASE_URL` is available to the project. Use a separate database/branch for Preview deployments; production requires PostgreSQL with SSL.
+3. Configure these Vercel environment variables for Production, and configure matching database/storage values for Preview if preview deployments are enabled:
+   - `DJANGO_SECRET_KEY`: a unique, high-entropy secret.
+   - `DJANGO_DEBUG=False`.
+   - `DATABASE_URL`: the PostgreSQL connection URL from the database integration.
+   - `DJANGO_ALLOWED_HOSTS`: any custom domain hostnames. The deployment's `VERCEL_URL` is added automatically.
+   - `DJANGO_CSRF_TRUSTED_ORIGINS`: HTTPS origins for custom domains. The deployment's `https://VERCEL_URL` origin is added automatically.
+   - `AWS_STORAGE_BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_S3_REGION_NAME`: credentials for a private S3-compatible bucket for uploaded logos. Use a separate bucket for Preview. Set `AWS_S3_ENDPOINT_URL` as well for providers such as Cloudflare R2 (use the provider's endpoint and region, typically `auto` for R2).
+4. Leave Vercel's Build Command at its default so it runs the `pyproject.toml` build hook. Vercel runs `build.py` after installing dependencies; it applies database migrations only for Production deployments. Preview deployments skip migrations, so use a separately migrated preview database if you enable previews. Keep schema migrations backward-compatible with the currently running deployment.
+5. After the first deployment, create an admin account by running `python manage.py createsuperuser` with the production environment variables and database connection in a secure, trusted environment. Do not store admin credentials in Git.
+6. Test the deployment's `/healthz/`, homepage, `/admin/`, and uploaded-logo behavior. Add any custom domain in Vercel and set its hostname in `DJANGO_ALLOWED_HOSTS` and its HTTPS origin in `DJANGO_CSRF_TRUSTED_ORIGINS`.
+
 The app uses Django security middleware, HTTPS redirects and secure session/CSRF cookies in production, environment-based secrets, PostgreSQL with SSL required by default, and WhiteNoise for static files. Mount persistent storage at `/app/media` (or the equivalent on your host) for user uploads and configure the host to serve media from that volume; WhiteNoise serves static files, not user uploads. The reverse proxy in front of Gunicorn must set and sanitize `X-Forwarded-Proto` for Django's trusted proxy setting to work correctly.
 
 After adding your domain in the hosting dashboard, copy the exact DNS records it provides into your registrar's DNS settings, wait for DNS propagation, enable the host's TLS certificate, and set both the bare and `www` hostnames in `DJANGO_ALLOWED_HOSTS` and `DJANGO_CSRF_TRUSTED_ORIGINS` if both will be used. Do not guess DNS records or expose `/admin/` credentials. Never set `DJANGO_DEBUG=True` in production.

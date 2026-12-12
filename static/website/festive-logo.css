@@ -16,6 +16,24 @@
   object-fit: contain;
 }
 
+body[data-custom-logo=""] .brand-mark > img:not(.festive-custom-image) {
+  backface-visibility: hidden;
+  animation: daily-find-logo-3d 6s ease-in-out infinite;
+}
+
+@keyframes daily-find-logo-3d {
+  0%,
+  100% {
+    transform: perspective(420px) rotateY(-10deg) rotateX(3deg);
+    filter: drop-shadow(0 2px 1px rgba(8, 9, 11, 0.18));
+  }
+
+  50% {
+    transform: perspective(420px) rotateY(10deg) rotateX(-3deg) translateY(-2px);
+    filter: drop-shadow(0 5px 3px rgba(8, 9, 11, 0.3));
+  }
+}
+
 .festive-spark {
   position: absolute;
   z-index: 2;

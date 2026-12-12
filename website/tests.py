@@ -43,6 +43,7 @@ class PublicSiteTests(TestCase):
         response = self.client.get(reverse("home"))
         self.assertContains(response, reverse("admin:website_channelstats_changelist"))
         self.assertContains(response, "Manage site")
+        self.assertNotContains(response, ">Admin</a>")
 
     def test_channel_stats_are_rendered_from_database(self):
         stats = ChannelStats.objects.get(pk=1)
@@ -64,10 +65,52 @@ class PublicSiteTests(TestCase):
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, "/static/website/styles.css")
 
+    def test_video_management_route_accepts_mixed_case_and_optional_slash(self):
+        for path in ("/video/", "/VIDEO/", "/Video/", "/vIdEo"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, "Keep the channel")
+
+    def test_logo_route_accepts_mixed_case_and_optional_slash(self):
+        for path in ("/logo/", "/LOGO/", "/Logo/", "/lOgO"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, "Logo Studio")
+
+    def test_legacy_latest_video_route_redirects_to_video(self):
+        response = self.client.get("/latest-video/")
+        self.assertRedirects(
+            response,
+            reverse("latest-video"),
+            status_code=301,
+            fetch_redirect_response=False,
+        )
+
+    def test_latest_video_is_not_in_site_navigation(self):
+        response = self.client.get(reverse("home"))
+        self.assertNotContains(response, "Latest video</a>")
+
+    def test_logo_studio_is_not_linked_from_footer(self):
+        response = self.client.get(reverse("home"))
+        self.assertNotContains(response, "Logo studio</a>")
+
     def test_content_management_requires_admin_login(self):
         response = self.client.get(reverse("admin:website_videocard_changelist"))
         self.assertEqual(response.status_code, 302)
         self.assertIn(reverse("admin:login"), response.url)
+
+    def test_daily_admin_alias_redirects_to_django_admin(self):
+        for path in ("/daily-admin/", "/DAILY-ADMIN/", "/Daily-Admin"):
+            with self.subTest(path=path):
+                response = self.client.get(path)
+                self.assertRedirects(
+                    response,
+                    reverse("admin:index"),
+                    status_code=302,
+                    fetch_redirect_response=False,
+                )
 
     def test_staff_user_can_open_content_admin(self):
         user = get_user_model().objects.create_superuser(

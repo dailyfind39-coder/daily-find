@@ -1,6 +1,8 @@
 .env
+.env.local
 .venv/
 .vscode/
+.vercel/
 __pycache__/
 *.py[cod]
 db.sqlite3
