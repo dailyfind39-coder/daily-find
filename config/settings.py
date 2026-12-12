@@ -127,36 +127,19 @@ STORAGES = {
     },
 }
 
-media_storage_bucket = os.environ.get("AWS_STORAGE_BUCKET_NAME")
 vercel_environment = os.environ.get("VERCEL_ENV")
 vercel_deployment = vercel_environment in {"production", "preview"}
-media_storage_variables = (
-    "AWS_STORAGE_BUCKET_NAME",
-    "AWS_ACCESS_KEY_ID",
-    "AWS_SECRET_ACCESS_KEY",
-    "AWS_S3_REGION_NAME",
-)
-if vercel_deployment or media_storage_bucket:
+if vercel_deployment:
     missing_media_storage_variables = [
-        name for name in media_storage_variables if not os.environ.get(name)
+        name
+        for name in ("BLOB_READ_WRITE_TOKEN", "BLOB_STORE_ID")
+        if not os.environ.get(name)
     ]
     if missing_media_storage_variables:
         missing_variables = ", ".join(missing_media_storage_variables)
-        raise RuntimeError(
-            "Configure persistent S3-compatible media storage. Missing: "
-            f"{missing_variables}."
-        )
-
-if media_storage_bucket:
+        raise RuntimeError(f"Configure Vercel Blob storage. Missing: {missing_variables}.")
     STORAGES["default"] = {
-        "BACKEND": "storages.backends.s3.S3Storage",
-        "OPTIONS": {
-            "bucket_name": media_storage_bucket,
-            "access_key": os.environ["AWS_ACCESS_KEY_ID"],
-            "secret_key": os.environ["AWS_SECRET_ACCESS_KEY"],
-            "region_name": os.environ["AWS_S3_REGION_NAME"],
-            "endpoint_url": os.environ.get("AWS_S3_ENDPOINT_URL") or None,
-        },
+        "BACKEND": "website.storage.VercelBlobStorage",
     }
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"

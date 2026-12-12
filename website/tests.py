@@ -1,8 +1,14 @@
+import json
+from io import BytesIO
+from unittest.mock import patch
+
 from django.contrib.auth import get_user_model
+from django.core.files.base import ContentFile
 from django.test import TestCase
 from django.urls import reverse
 
 from .models import ChannelStats, FeaturedVideo, SiteBranding, VideoCard, extract_youtube_video_id
+from .storage import VercelBlobStorage
 
 
 class YouTubeVideoValidationTests(TestCase):
@@ -21,6 +27,46 @@ class YouTubeVideoValidationTests(TestCase):
         self.assertIsNone(extract_youtube_video_id("https://example.com/watch?v=abcdefghijk"))
         self.assertIsNone(extract_youtube_video_id("http://www.youtube.com/watch?v=abcdefghijk"))
         self.assertIsNone(extract_youtube_video_id("https://www.youtube.com/watch?v=short"))
+
+
+class VercelBlobStorageTests(TestCase):
+    @patch.dict(
+        "os.environ",
+        {
+            "BLOB_READ_WRITE_TOKEN": "test-token",
+            "BLOB_STORE_ID": "store_test-store",
+        },
+    )
+    @patch("website.storage.urlopen")
+    def test_saves_public_blob_and_returns_unique_path(self, mocked_urlopen):
+        mocked_urlopen.return_value = BytesIO(
+            json.dumps({"pathname": "branding/logo-random.png"}).encode("utf-8")
+        )
+        storage = VercelBlobStorage()
+
+        saved_name = storage._save("branding/logo.png", ContentFile(b"image-data"))
+
+        self.assertEqual(saved_name, "branding/logo-random.png")
+        request = mocked_urlopen.call_args.args[0]
+        self.assertEqual(request.method, "PUT")
+        self.assertEqual(request.get_header("X-vercel-blob-access"), "public")
+        self.assertEqual(request.get_header("X-add-random-suffix"), "1")
+        self.assertEqual(request.data, b"image-data")
+
+    @patch.dict(
+        "os.environ",
+        {
+            "BLOB_READ_WRITE_TOKEN": "test-token",
+            "BLOB_STORE_ID": "store_test-store",
+        },
+    )
+    def test_builds_public_url_from_store_and_blob_path(self):
+        storage = VercelBlobStorage()
+
+        self.assertEqual(
+            storage.url("branding/site logo.png"),
+            "https://test-store.public.blob.vercel-storage.com/branding/site%20logo.png",
+        )
 
 
 class PublicSiteTests(TestCase):

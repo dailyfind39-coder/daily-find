@@ -59,13 +59,12 @@ Vercel detects this Django project from `manage.py`; `pyproject.toml` selects th
 
 1. In Vercel, import the GitHub repository `dailyfind39-coder/daily-find`, keep the repository root as the project root, and use `main` as the production branch. Vercel then deploys pushes to `main` and creates preview deployments for pull requests.
 2. Add a PostgreSQL database integration, such as Neon, and make sure `DATABASE_URL` is available to the project. Use a separate database/branch for Preview deployments; production requires PostgreSQL with SSL.
-3. Configure these Vercel environment variables for Production, and configure matching database/storage values for Preview if preview deployments are enabled:
+3. Connect the Neon database and Vercel Blob store to the project from Vercel's Storage dashboard. The Neon integration supplies `DATABASE_URL`; the Blob connection supplies `BLOB_STORE_ID` and `BLOB_READ_WRITE_TOKEN`. Configure these additional Vercel environment variables for Production, and matching `DJANGO_SECRET_KEY`/`DJANGO_DEBUG` values for Preview if preview deployments are enabled:
    - `DJANGO_SECRET_KEY`: a unique, high-entropy secret.
    - `DJANGO_DEBUG=False`.
-   - `DATABASE_URL`: the PostgreSQL connection URL from the database integration.
    - `DJANGO_ALLOWED_HOSTS`: any custom domain hostnames. The deployment's `VERCEL_URL` is added automatically.
    - `DJANGO_CSRF_TRUSTED_ORIGINS`: HTTPS origins for custom domains. The deployment's `https://VERCEL_URL` origin is added automatically.
-   - `AWS_STORAGE_BUCKET_NAME`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_S3_REGION_NAME`: credentials for a private S3-compatible bucket for uploaded logos. Use a separate bucket for Preview. Set `AWS_S3_ENDPOINT_URL` as well for providers such as Cloudflare R2 (use the provider's endpoint and region, typically `auto` for R2).
+   Vercel Blob is configured as public storage because site branding images are served to all visitors. Its Hobby allowance is limited; monitor Vercel usage and keep uploads within the included quota. Use a separate Neon branch for Preview so preview deployments do not share production data.
 4. Leave Vercel's Build Command at its default so it runs the `pyproject.toml` build hook. Vercel runs `build.py` after installing dependencies; it applies database migrations only for Production deployments. Preview deployments skip migrations, so use a separately migrated preview database if you enable previews. Keep schema migrations backward-compatible with the currently running deployment.
 5. After the first deployment, create an admin account by running `python manage.py createsuperuser` with the production environment variables and database connection in a secure, trusted environment. Do not store admin credentials in Git.
 6. Test the deployment's `/healthz/`, homepage, `/admin/`, and uploaded-logo behavior. Add any custom domain in Vercel and set its hostname in `DJANGO_ALLOWED_HOSTS` and its HTTPS origin in `DJANGO_CSRF_TRUSTED_ORIGINS`.
